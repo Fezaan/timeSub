@@ -1,11 +1,14 @@
 const express = require("express");
+const path = require("path");
 
 const app = express();
-const PORT = 3000;
 
 app.use(express.json());
-app.use(express.static("public"));
 
+// Serve frontend
+app.use(express.static(path.join(__dirname, "public")));
+
+// API
 app.post("/subtract", (req, res) => {
   const { time1, time2 } = req.body;
 
@@ -15,15 +18,12 @@ app.post("/subtract", (req, res) => {
     });
   }
 
-  // Parse the times
   const [hours1, minutes1] = time1.split(":").map(Number);
   const [hours2, minutes2] = time2.split(":").map(Number);
 
-  // Convert to total minutes
   const totalMinutes1 = hours1 * 60 + minutes1;
   const totalMinutes2 = hours2 * 60 + minutes2;
 
-  // Calculate difference
   let difference;
 
   if (totalMinutes1 > totalMinutes2) {
@@ -32,9 +32,8 @@ app.post("/subtract", (req, res) => {
     difference = totalMinutes2 - totalMinutes1;
   }
 
-  // Convert back to hours and minutes
-  const hours = Math.floor(Math.abs(difference) / 60);
-  const minutes = Math.abs(difference) % 60;
+  const hours = Math.floor(difference / 60);
+  const minutes = difference % 60;
 
   res.json({
     hours,
