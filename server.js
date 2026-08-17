@@ -42,3 +42,5 @@ app.post("/subtract", (req, res) => {
     message: `The difference is ${hours} hours and ${minutes} minutes.`,
   });
 });
+
+module.exports = app;
