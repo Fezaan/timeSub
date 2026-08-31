@@ -13,13 +13,11 @@ button.addEventListener("click", async () => {
   }
 
   try {
-    const response = await fetch("/subtract", {
+    const response = await fetch("/api/subtract", {
       method: "POST",
-
       headers: {
         "Content-Type": "application/json",
       },
-
       body: JSON.stringify({
         time1,
         time2,
